@@ -1,2 +1,2 @@
 # ambrodle.github.io
-Roll 5 random Azure Mines ores each day. 
+Roll 5 Azure Mines ores each day. 
