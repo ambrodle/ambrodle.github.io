@@ -1,2 +1,2 @@
 # ambrodle.github.io
-Ambrodle is a fan-made game inspired by Azure Mines as well as my love for daily games and luck-based events.
+Roll 5 random Azure Mines ores each day. 
