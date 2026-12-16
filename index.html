@@ -54,6 +54,9 @@ function render(){const rolled=state.lastDate===dailyKey();$('rollBtn').disabled
 const latest=state.history[0];if(latest){buildReels(latest.results);$('resultHeading').textContent='TODAY’S FIVE ORE DROPS · 10 EACH'}else{buildReels();$('resultHeading').textContent='YOUR FIVE DAILY ORE DROPS'}
 $('history').innerHTML=sessions?state.history.slice(0,5).map(h=>`<div class="history-row"><div><strong>${safe(h.date)}</strong><div class="item-line" style="margin-top:6px;flex-wrap:wrap">${h.results.map(o=>`<span class="item-line"><img class="mini-item" alt="" data-ore="${safe(o.name)}"><span>${safe(o.name)}</span></span>`).join('')}</div></div><span class="points">+${fmt(h.totalAV)} AV</span></div>`).join(''):'<div class="empty">Your daily rolls will appear here.</div>';
 const collected=Object.entries(state.storage).filter(([,v])=>v.count>0);const rarityRank={Mythic:7,Legendary:6,Epic:5,Rare:4,Uncommon:3,Common:2,Trash:1};const totalOreAV=([,v])=>(v.count||0)*(v.reward||0);const topCount=[...collected].sort((a,b)=>b[1].count-a[1].count||totalOreAV(b)-totalOreAV(a)||a[0].localeCompare(b[0])).slice(0,5);const topAV=[...collected].sort((a,b)=>totalOreAV(b)-totalOreAV(a)||(rarityRank[b[1].tier]||0)-(rarityRank[a[1].tier]||0)||a[0].localeCompare(b[0])).slice(0,5);const summaryRow=([name,v])=>`<div class="collection-row"><div class="item-line"><img class="mini-item" alt="" data-ore="${safe(name)}"><div><strong>${safe(name)}</strong><div class="muted"><span class="tier-pill" style="background:${tiers[v.tier]}">${safe(v.tier)}</span> · ×${v.count}</div></div></div><span class="points">${fmt(v.count*v.reward)} AV</span></div>`;$('collectionSummary').innerHTML=collected.length?`<div class="summary-columns"><div class="summary-column"><h3 class="summary-subhead">Most Rolled</h3>${topCount.map(summaryRow).join('')}</div><div class="summary-column"><h3 class="summary-subhead">Most Total AV</h3>${topAV.map(summaryRow).join('')}</div></div>`:'<div class="empty">Collect ores to start your storage.</div>';
+// Load images in the two summary panels after their HTML has been rebuilt.
+$('history').querySelectorAll('img[data-ore]').forEach(img=>loadEmblem(img,img.dataset.ore));
+$('collectionSummary').querySelectorAll('img[data-ore]').forEach(img=>loadEmblem(img,img.dataset.ore));
 renderStorage();}
 function renderStorage(){
   const q=($('oreSearch').value||'').trim().toLowerCase();
@@ -76,8 +79,8 @@ async function animateColumn(wrapper,ore,index){
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   const tile=track.children[34],target=tile.offsetTop-(col.clientHeight-tile.offsetHeight)/2;
   wrapper.style.visibility='visible';
-  track.style.transition='transform 3s cubic-bezier(.08,.72,.08,1)';track.style.transform=`translateY(-${target}px)`;
-  await wait(3000);
+  track.style.transition='transform 2s cubic-bezier(.08,.72,.08,1)';track.style.transform=`translateY(-${target}px)`;
+  await wait(2000);
   // Reveal this column's result immediately at its own finish time (5s + its stagger).
   // Do not wait for the other four columns or for any image request.
   track.style.transition='none';track.innerHTML='';track.style.transform='none';track.style.height='100%';track.style.padding='0';track.style.gap='0';
