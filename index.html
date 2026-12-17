@@ -27,17 +27,15 @@ function pickOre(){return ores[Math.floor(Math.random()*ores.length)]}
 
 const imageCache={};
 function oreImageUrl(name){
-  if(name==='Valhalum')return 'https://static.wikia.nocookie.net/azure-mines/images/6/63/ValhalumOutline.gif/revision/latest?cb=20260104161910';
-  return './Icons/'+String(name).replace(/ /g,'')+'Alt.png';
+  const extension = name === 'Valhalum' ? '.gif' : '.png';
+  return './Icons/'+String(name).replace(/ /g,'')+'Alt'+extension;
 }
 function loadEmblem(img,name,{lazy=false}={}){
   if(!img)return;
   img.alt=name+' emblem';
   img.loading=lazy?'lazy':'eager';
   img.decoding='async';
-  const candidates=name==='Valhalum'
-    ? ['https://azuremines.fandom.com/wiki/Special:FilePath/ValhalumOutline.gif','https://static.wikia.nocookie.net/azure-mines/images/6/63/ValhalumOutline.gif/revision/latest?cb=20260104161910']
-    : [oreImageUrl(name)];
+  const candidates = [oreImageUrl(name)];
   if(img.dataset.imageName===name && img.dataset.imageLoaded==='true')return;
   img.dataset.imageName=name;
   img.dataset.imageCandidate='0';
